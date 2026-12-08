@@ -1,0 +1,75 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from './Logo.astro';
+import { business, services } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="relative bg-ink-950 text-white">
+  <!-- Back-to-top notch, as in the inspiration -->
+  <a
+    href="#home"
+    class="notch absolute top-0 left-1/2 grid h-10 w-24 -translate-x-1/2 -translate-y-full place-items-center bg-ink-950 text-white/80 transition-colors hover:text-leaf-300"
+    aria-label="Back to top"
+    data-to-top
+  >
+    <Icon name="streamline:interface-arrows-button-up-arrow-up-keyboard" class="mt-2 size-4" aria-hidden="true" />
+  </a>
+
+  <div class="container-x grid gap-12 pt-20 pb-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.9fr] lg:gap-16 lg:pt-24">
+    <div class="sm:col-span-2 lg:col-span-1">
+      <Logo />
+      <p class="mt-6 max-w-sm text-[0.94rem] leading-relaxed text-white/60">
+        A family-owned and locally operated tree services company proudly servicing the Sydney Metropolitan Region and
+        Central Coast for over 30 years.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="font-display text-[1rem] font-semibold text-leaf-400">Get in touch</h2>
+      <ul class="mt-6 space-y-4 text-[0.92rem] text-white/70">
+        <li class="flex gap-3">
+          <Icon name="streamline:mail-send-envelope-envelope-email-message-unopened-sealed-close" class="mt-0.5 size-4 shrink-0 text-white/50" aria-hidden="true" />
+          <a href={`mailto:${business.email}`} class="break-all transition-colors hover:text-white">{business.email}</a>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="streamline:location-pin-3" class="mt-0.5 size-4 shrink-0 text-white/50" aria-hidden="true" />
+          <span>
+            {business.address.street},<br />
+            {business.address.locality} {business.address.region} {business.address.postcode}
+          </span>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="streamline:interface-time-clock-circle-clock-loading-measure-time-circle" class="mt-0.5 size-4 shrink-0 text-white/50" aria-hidden="true" />
+          <span>Mon–Fri 6:00 am – 5:00 pm<br />Sat 9:00 am – 2:30 pm</span>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-display text-[1rem] font-semibold text-leaf-400">Services</h2>
+      <ul class="mt-6 space-y-2.5 text-[0.92rem] text-white/70">
+        {
+          services.map((s) => (
+            <li>
+              <a href="#services" class="transition-colors hover:text-white">{s.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="container-x">
+    <div class="flex flex-col gap-3 border-t border-white/10 py-7 text-[0.82rem] text-white/45 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {business.name}. All rights reserved.</p>
+      <p>Fully insured · Family owned &amp; operated</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .notch {
+    border-radius: 999px 999px 0 0;
+  }
+</style>

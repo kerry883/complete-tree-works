@@ -1,0 +1,102 @@
+---
+import { getImage } from 'astro:assets';
+import '../styles/global.css';
+import heroImage from '../assets/images/hero-arborist-climbing-gum-tree.webp';
+import { business, hours, services } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: heroImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+
+const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${canonical.origin}/#business`,
+  name: business.name,
+  description,
+  url: canonical.href,
+  image: ogUrl.href,
+  email: business.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.address.street,
+    addressLocality: business.address.locality,
+    addressRegion: business.address.region,
+    postalCode: business.address.postcode,
+    addressCountry: business.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: business.geo.lat, longitude: business.geo.lng },
+  areaServed: ['Sydney Metropolitan Region', 'Central Coast NSW'],
+  hasMap: business.mapsUrl,
+  openingHoursSpecification: hours
+    .filter((h) => h.open)
+    .map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: days[hours.indexOf(h)],
+      opens: h.open,
+      closes: h.close,
+    })),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: business.rating.value,
+    reviewCount: business.rating.count,
+  },
+  makesOffer: services.map((s) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: s.title },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="theme-color" content="#0a0c09" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogUrl.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>
+      // Flag JS early so reveal start-states never flash. If the animation
+      // bundle fails to boot within 3s, fall back to showing all content.
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        if (!window.__motionReady) document.documentElement.classList.add('motion-fallback');
+      }, 3000);
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-ink-950"
+      >Skip to content</a
+    >
+    <slot />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

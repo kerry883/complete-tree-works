@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import SplitText from './SplitText.astro';
+import craneImage from '../assets/images/crane-assisted-tree-removal-driveway.webp';
+---
+
+<section class="relative grid overflow-hidden bg-paper lg:min-h-[34rem] lg:grid-cols-2" aria-labelledby="schedule-title">
+  <div class="container-x flex items-center py-20 sm:py-24 lg:mr-0 lg:max-w-[38rem] lg:py-28 lg:pr-16">
+    <div>
+      <p class="eyebrow" data-reveal>Free, no-obligation quotes</p>
+      <SplitText
+        id="schedule-title"
+        text={'Schedule Your Free\nQuote with Us!'}
+        class="mt-4 text-[length:var(--text-h2)] leading-[1.04]"
+      />
+      <p class="mt-5 max-w-md text-[1rem] leading-relaxed text-ink-700" data-reveal>
+        Contact us today for expert advice and a free quote. Send us a few details and we’ll take it from there.
+      </p>
+      <a href="#contact" class="btn btn-primary mt-9" data-reveal>
+        Schedule Now
+        <Icon name="streamline:interface-arrows-right-arrow-right-keyboard" class="btn-icon size-4" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+  <div class="relative min-h-[22rem] overflow-hidden sm:min-h-[28rem] lg:min-h-0" data-reveal-img>
+    <Image
+      src={craneImage}
+      widths={[480, 720, 921]}
+      sizes="(min-width: 1024px) 50vw, 100vw"
+      format="webp" quality={82}
+      alt="Arborist in a tall gum tree being supported by a crane, with the crew's truck in the driveway"
+      class="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
+      data-parallax-img
+    />
+  </div>
+</section>

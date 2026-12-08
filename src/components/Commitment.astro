@@ -1,0 +1,48 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from './Logo.astro';
+import { highlights } from '../data/site';
+---
+
+<section class="speckle bg-white pb-24 sm:pb-28 lg:pb-32" aria-label="Why choose Complete Tree Works">
+  <div class="container-x">
+    <div class="relative pr-4 pb-4 sm:pr-6 sm:pb-6 lg:pr-8 lg:pb-8" data-promise>
+      <!-- Offset charcoal plate from the inspiration -->
+      <div class="absolute top-6 right-0 bottom-0 left-6 rounded-[3px] bg-ink-700 sm:top-8 sm:left-8 lg:top-10 lg:left-10" aria-hidden="true" data-promise-plate></div>
+
+      <div class="relative grid gap-10 overflow-hidden rounded-[3px] bg-ink-950 px-7 py-12 text-white sm:px-12 sm:py-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14 lg:px-16 lg:py-16" data-reveal>
+        <!-- soft canopy glow -->
+        <div class="pointer-events-none absolute -top-32 -left-24 size-[26rem] rounded-full bg-leaf-700/25 blur-3xl" aria-hidden="true"></div>
+
+        <div class="relative flex flex-col items-start gap-6 lg:border-r lg:border-white/10 lg:pr-12">
+          <Logo size="lg" class="text-white" />
+          <p class="max-w-[22rem] text-[0.98rem] leading-relaxed text-white/65">
+            Safe, efficient and environmentally responsible tree care, from a team that treats your property like its own.
+          </p>
+        </div>
+
+        <div class="relative">
+          <ul class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            {
+              highlights.map((h) => (
+                <li class="flex items-center gap-3.5">
+                  <span class="grid size-10 shrink-0 place-items-center rounded-[3px] border border-leaf-500/40 bg-leaf-600/15 text-leaf-300">
+                    <Icon name={h.icon} class="size-5" aria-hidden="true" />
+                  </span>
+                  <span class="font-display text-[1.06rem] font-semibold">{h.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-9 flex items-start gap-3 border-t border-white/10 pt-7 text-[0.98rem] leading-relaxed text-white/75">
+            <Icon name="streamline:location-pin-3" class="mt-0.5 size-5 shrink-0 text-leaf-400" aria-hidden="true" />
+            <span>
+              Proudly servicing the <strong class="font-semibold text-white">Sydney Metropolitan Region</strong> and the
+              <strong class="font-semibold text-white">Central Coast</strong>.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

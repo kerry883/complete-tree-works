@@ -1,0 +1,58 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const items = [
+  'Tree removal',
+  'Pruning & canopy lifting',
+  'Stump grinding',
+  'Land clearing',
+  'Arborist reports',
+  'Palm tree specialist',
+  'Mulch & firewood',
+];
+---
+
+<!-- Divider band between services and about (stands in for the inspiration's branch) -->
+<div class="marquee relative overflow-hidden bg-ink-950 py-6 text-white sm:py-7" aria-hidden="true" data-marquee>
+  <div class="marquee-track flex w-max will-change-transform" data-marquee-track>
+    {
+      [0, 1].map(() => (
+        <ul class="flex shrink-0 items-center">
+          {items.map((item) => (
+            <li class="flex items-center gap-8 pr-8 font-display text-[clamp(1.6rem,3.6vw,2.75rem)] leading-none font-semibold tracking-[-0.02em] whitespace-nowrap sm:gap-10 sm:pr-10">
+              <span class="marquee-word">{item}</span>
+              <Icon
+                name="streamline:nature-ecology-tree-1-tree-plant-pine-triangle-park"
+                class="size-[0.8em] text-leaf-500"
+              />
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee-word {
+    -webkit-text-stroke: 1px rgb(255 255 255 / 0.85);
+    color: transparent;
+    transition: color 0.4s ease;
+  }
+  li:nth-child(odd) .marquee-word {
+    -webkit-text-stroke: 0;
+    color: #fff;
+  }
+  /* CSS fallback when JS / GSAP is unavailable */
+  .marquee-track {
+    animation: marquee 48s linear infinite;
+  }
+  :global(.motion-ready) .marquee-track {
+    animation: none;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

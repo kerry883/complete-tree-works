@@ -1,0 +1,252 @@
+@import '@fontsource/familjen-grotesk/latin-500.css';
+@import '@fontsource/familjen-grotesk/latin-600.css';
+@import '@fontsource/public-sans/latin-400.css';
+@import '@fontsource/public-sans/latin-500.css';
+@import '@fontsource/public-sans/latin-600.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Familjen Grotesk', 'Familjen Grotesk Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Public Sans', 'Public Sans Fallback', ui-sans-serif, system-ui, sans-serif;
+
+  /* Leaf green, taken from the inspiration's buttons and panels */
+  --color-leaf-50: #f1f6ed;
+  --color-leaf-100: #e2edd9;
+  --color-leaf-200: #c3dab2;
+  --color-leaf-300: #9cc285;
+  --color-leaf-400: #75a95c;
+  --color-leaf-500: #5a9142;
+  --color-leaf-600: #4a8236;
+  --color-leaf-700: #3b682b;
+  --color-leaf-800: #2e5122;
+  --color-leaf-900: #1f3817;
+
+  /* Near-black canopy tones for the dark band and footer */
+  --color-ink-950: #0a0c09;
+  --color-ink-900: #111410;
+  --color-ink-800: #1a1e18;
+  --color-ink-700: #2b2f29;
+  --color-ink-600: #3d423a;
+
+  --color-paper: #f1f3f4;
+  --color-bark: #6b4f3a;
+  --color-star: #f5b919;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --text-display: clamp(2.6rem, 1.2rem + 5.6vw, 5.4rem);
+  --text-h2: clamp(2rem, 1.25rem + 2.6vw, 3.25rem);
+  --text-h3: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
+}
+
+/* Metric-matched fallbacks keep layout shift near zero while webfonts load */
+@font-face {
+  font-family: 'Familjen Grotesk Fallback';
+  src: local('Arial');
+  size-adjust: 96%;
+  ascent-override: 92%;
+  descent-override: 24%;
+}
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial');
+  size-adjust: 101%;
+  ascent-override: 94%;
+  descent-override: 22%;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-ink-950);
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-leaf-300);
+    color: var(--color-ink-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-leaf-500);
+    outline-offset: 3px;
+  }
+  /* Clears the fixed header for anchor jumps (Lenis and native both honour it) */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-leaf-600);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.975rem;
+    letter-spacing: 0.005em;
+    border-radius: 3px;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      color 0.45s var(--ease-out-expo),
+      border-color 0.45s var(--ease-out-expo),
+      transform 0.45s var(--ease-out-expo);
+    white-space: nowrap;
+  }
+  /* Fill wipes up from below on hover */
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: translateY(101%);
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .btn:hover::after {
+    transform: translateY(0);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn .btn-icon {
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .btn:hover .btn-icon {
+    transform: translateX(3px);
+  }
+
+  .btn-primary {
+    background: var(--color-leaf-600);
+    color: #fff;
+  }
+  .btn-primary::after {
+    background: var(--color-leaf-800);
+  }
+  .btn-outline-light {
+    border: 1.5px solid rgb(255 255 255 / 0.85);
+    color: #fff;
+  }
+  .btn-outline-light::after {
+    background: #fff;
+  }
+  .btn-outline-light:hover {
+    color: var(--color-ink-950);
+  }
+  .btn-dark {
+    background: var(--color-ink-950);
+    color: #fff;
+  }
+  .btn-dark::after {
+    background: var(--color-leaf-800);
+  }
+
+  /* Faint sawdust speckle used behind the about + reviews sections (from the inspiration) */
+  .speckle {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%233d423a' fill-opacity='.7'%3E%3Ccircle cx='12' cy='30' r='1.1' opacity='.35'/%3E%3Ccircle cx='64' cy='8' r='.8' opacity='.3'/%3E%3Ccircle cx='140' cy='42' r='1.3' opacity='.25'/%3E%3Ccircle cx='190' cy='18' r='.9' opacity='.35'/%3E%3Ccircle cx='38' cy='96' r='.9' opacity='.3'/%3E%3Ccircle cx='108' cy='120' r='1.2' opacity='.28'/%3E%3Ccircle cx='170' cy='104' r='.8' opacity='.32'/%3E%3Ccircle cx='22' cy='176' r='1.2' opacity='.26'/%3E%3Ccircle cx='92' cy='200' r='.8' opacity='.35'/%3E%3Ccircle cx='150' cy='170' r='1' opacity='.3'/%3E%3Ccircle cx='206' cy='206' r='1.2' opacity='.22'/%3E%3Ccircle cx='74' cy='150' r='.7' opacity='.3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+/* ---------- Motion: initial states only when JS + motion are available ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal],
+  .js [data-hero-fade] {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  .js [data-split] .word-inner {
+    display: inline-block;
+    transform: translateY(105%);
+  }
+  .js [data-reveal-img] {
+    clip-path: inset(100% 0 0 0);
+  }
+  /* Safety net: if the animation bundle never boots, show everything */
+  .js.motion-fallback [data-reveal],
+  .js.motion-fallback [data-hero-fade] {
+    opacity: 1;
+    transform: none;
+  }
+  .js.motion-fallback [data-split] .word-inner {
+    transform: none;
+  }
+  .js.motion-fallback [data-reveal-img] {
+    clip-path: none;
+  }
+}
+
+[data-split] .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders inside the mask */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

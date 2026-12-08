@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import SplitText from './SplitText.astro';
+import { business, intro, promise } from '../data/site';
+import truckImage from '../assets/images/truck-and-woodchipper-on-site.webp';
+---
+
+<section id="about" class="speckle relative overflow-hidden bg-white py-24 sm:py-28 lg:py-36" aria-labelledby="about-title">
+  <div class="container-x grid items-center gap-16 lg:grid-cols-[1fr_1.08fr] lg:gap-20">
+    <div class="order-2 lg:order-1">
+      <p class="eyebrow" data-reveal>About Us</p>
+      <SplitText
+        id="about-title"
+        text={'Over 30 Years\nof Experience'}
+        class="mt-4 text-[length:var(--text-h2)] leading-[1.04]"
+      />
+      <div class="mt-7 max-w-[34rem] space-y-4 text-[1.02rem] leading-relaxed text-ink-700">
+        <p data-reveal>{intro}</p>
+        <p data-reveal>{promise}</p>
+      </div>
+
+      <dl class="mt-10 grid max-w-[34rem] grid-cols-3 divide-x divide-ink-950/10 border-y border-ink-950/10" data-reveal>
+        <div class="flex flex-col gap-2 py-5 pr-4">
+          <dt class="text-[0.8rem] leading-snug text-ink-600">Years of experience</dt>
+          <dd class="order-first font-display text-[clamp(1.9rem,4vw,2.6rem)] leading-none font-semibold tracking-tight text-ink-950">
+            <span data-count={business.yearsExperience}>{business.yearsExperience}</span>+
+          </dd>
+        </div>
+        <div class="flex flex-col gap-2 px-4 py-5 sm:px-6">
+          <dt class="text-[0.8rem] leading-snug text-ink-600">Google rating</dt>
+          <dd class="order-first flex items-center gap-1.5 font-display text-[clamp(1.9rem,4vw,2.6rem)] leading-none font-semibold tracking-tight text-ink-950">
+            {business.rating.value}
+            <Icon name="streamline:star-1-solid" class="size-[0.55em] text-star" aria-label="stars" />
+          </dd>
+        </div>
+        <div class="flex flex-col gap-2 py-5 pl-4 sm:pl-6">
+          <dt class="text-[0.8rem] leading-snug text-ink-600">Specialist services</dt>
+          <dd class="order-first font-display text-[clamp(1.9rem,4vw,2.6rem)] leading-none font-semibold tracking-tight text-ink-950">
+            <span data-count="7">7</span>
+          </dd>
+        </div>
+      </dl>
+
+      <a href="#contact" class="btn btn-primary mt-10" data-reveal>
+        Get a Free Quote
+        <Icon name="streamline:interface-arrows-right-arrow-right-keyboard" class="btn-icon size-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    <!-- Photo with offset green block, as in the inspiration -->
+    <div class="relative order-1 pr-6 pb-6 sm:pr-10 sm:pb-10 lg:order-2" data-about-media>
+      <div class="about-block absolute right-0 bottom-0 h-[78%] w-[86%] rounded-[3px] bg-leaf-600" aria-hidden="true" data-about-block>
+      </div>
+      <div class="relative overflow-hidden rounded-[3px] shadow-[0_40px_70px_-40px_rgb(10_12_9/0.6)]" data-reveal-img>
+        <Image
+          src={truckImage}
+          widths={[560, 760, 921]}
+          sizes="(min-width: 1024px) 560px, 92vw"
+          format="webp" quality={82}
+          alt="Complete Tree Works truck and wood chipper set up on a sunny suburban street"
+          class="aspect-[5/4] w-full object-cover object-[50%_60%]"
+          data-parallax-img
+        />
+      </div>
+      <div
+        class="absolute -bottom-2 left-4 flex items-center gap-4 rounded-[3px] bg-ink-950 px-5 py-4 text-white shadow-xl sm:left-8 sm:px-6 sm:py-5"
+        data-reveal
+      >
+        <span class="grid size-11 place-items-center rounded-[3px] bg-leaf-600">
+          <Icon name="streamline:shield-2" class="size-5" aria-hidden="true" />
+        </span>
+        <span class="leading-tight">
+          <span class="block font-display text-[1.05rem] font-semibold">Fully insured</span>
+          <span class="block text-[0.82rem] text-white/65">Safe, efficient &amp; responsible</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

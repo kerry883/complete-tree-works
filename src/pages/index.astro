@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Marquee from '../components/Marquee.astro';
+import About from '../components/About.astro';
+import Commitment from '../components/Commitment.astro';
+import Work from '../components/Work.astro';
+import ContactReviews from '../components/ContactReviews.astro';
+import ServiceArea from '../components/ServiceArea.astro';
+import Schedule from '../components/Schedule.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Complete Tree Works | Tree Services Sydney & Central Coast"
+  description="Family-owned tree services with 30+ years of experience across the Sydney Metropolitan Region and Central Coast. Tree removal, pruning, stump grinding, land clearing, arborist reports and more. Fully insured. Free quotes."
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Services />
+    <Marquee />
+    <About />
+    <Commitment />
+    <Work />
+    <ContactReviews />
+    <ServiceArea />
+    <Schedule />
+  </main>
+  <Footer />
+</Layout>

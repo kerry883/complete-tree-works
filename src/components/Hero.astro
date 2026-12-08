@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import SplitText from './SplitText.astro';
+import heroImage from '../assets/images/hero-arborist-climbing-gum-tree.webp';
+---
+
+<section
+  id="home"
+  class="hero relative isolate flex min-h-[640px] items-center overflow-hidden bg-ink-950 text-white h-[100svh] max-h-[1000px]"
+  aria-labelledby="hero-title"
+>
+  <div class="hero-media absolute inset-0 -z-20" data-hero-media>
+    <Image
+      src={heroImage}
+      widths={[640, 960, 1280, 1600]}
+      sizes="100vw"
+      format="webp" quality={82}
+      alt="Arborist roped into a tall gum tree above a leafy driveway while the crew works below"
+      loading="eager"
+      fetchpriority="high"
+      class="h-full w-full object-cover object-[62%_42%] lg:object-[50%_42%]"
+    />
+  </div>
+  <!-- Tonal overlay: keeps the soft phone photo moody and the copy legible -->
+  <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="container-x relative pt-16 text-center lg:pt-[4.75rem]">
+    <p
+      class="mx-auto mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 text-[0.8rem] font-medium tracking-[0.02em] text-white/90 backdrop-blur-sm sm:text-[0.85rem]"
+      data-hero-fade
+    >
+      <span class="relative flex size-2">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf-400 opacity-60"></span>
+        <span class="relative inline-flex size-2 rounded-full bg-leaf-400"></span>
+      </span>
+      <span class="sm:hidden">Family owned · 30+ years</span>
+      <span class="hidden sm:inline">Family owned &amp; operated · 30+ years experience</span>
+    </p>
+
+    <SplitText
+      as="h1"
+      id="hero-title"
+      text="Complete Tree Works"
+      trigger="load"
+      class="mx-auto max-w-[14ch] text-[length:var(--text-display)] leading-[0.95] font-semibold tracking-[-0.035em]"
+    />
+
+    <p class="mx-auto mt-6 max-w-[38rem] text-[1.02rem] leading-relaxed text-white/85 sm:text-[1.12rem]" data-hero-fade>
+      Expert tree care servicing the Sydney Metropolitan Region and Central Coast, from careful pruning to
+      complete removals, stump grinding and land clearing.
+    </p>
+
+    <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4" data-hero-fade>
+      <a href="#services" class="btn btn-primary w-full max-w-[18rem] sm:w-auto">
+        Our Services
+      </a>
+      <a href="#contact" class="btn btn-outline-light w-full max-w-[18rem] sm:w-auto">
+        Get a Free Quote
+        <Icon name="streamline:interface-arrows-right-arrow-right-keyboard" class="btn-icon size-4" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom rail -->
+  <div class="absolute inset-x-0 bottom-0" data-hero-fade>
+    <div class="container-x flex items-end justify-between pb-6 sm:pb-8">
+      <a href="#services" class="group flex items-center gap-3 text-[0.78rem] font-medium tracking-[0.18em] text-white/75 uppercase" aria-label="Scroll to services">
+        <span class="scroll-cue relative block h-12 w-px overflow-hidden bg-white/25">
+          <span class="absolute inset-x-0 top-0 h-1/2 bg-white"></span>
+        </span>
+        Scroll
+      </a>
+      <ul class="hidden items-center gap-6 text-[0.85rem] text-white/80 md:flex">
+        <li class="flex items-center gap-2">
+          <Icon name="streamline:shield-2" class="size-4 text-leaf-300" aria-hidden="true" /> Fully insured
+        </li>
+        <li class="flex items-center gap-2">
+          <Icon name="streamline:business-handshake" class="size-4 text-leaf-300" aria-hidden="true" /> Free quotes
+        </li>
+        <li class="flex items-center gap-2">
+          <Icon
+            name="streamline:nature-ecology-leaf-protect-environment-leaf-ecology-plant-plants-eco"
+            class="size-4 text-leaf-300"
+            aria-hidden="true"
+          /> Environmentally responsible
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-shade {
+    background:
+      radial-gradient(120% 80% at 50% 45%, rgb(10 12 9 / 0.15), rgb(10 12 9 / 0.65) 100%),
+      linear-gradient(180deg, rgb(10 12 9 / 0.55) 0%, rgb(20 34 16 / 0.35) 38%, rgb(10 12 9 / 0.85) 100%);
+  }
+  .hero-media :global(img) {
+    will-change: transform;
+  }
+  .scroll-cue span {
+    animation: cue 2.2s var(--ease-in-out-quart) infinite;
+  }
+  @keyframes cue {
+    0% {
+      transform: translateY(-100%);
+    }
+    60%,
+    100% {
+      transform: translateY(200%);
+    }
+  }
+</style>

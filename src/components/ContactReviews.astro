@@ -1,0 +1,288 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import SplitText from './SplitText.astro';
+import { business, reviews, services } from '../data/site';
+import canopy from '../assets/images/tree-pruning-large-gum-canopy.webp';
+---
+
+<section id="contact" class="speckle relative overflow-hidden bg-white py-24 sm:py-28 lg:py-32" aria-labelledby="contact-title">
+  <!-- Faded canopy in the corner, as in the inspiration -->
+  <div class="canopy pointer-events-none absolute inset-y-0 right-0 hidden w-[46rem] max-w-[58vw] md:block" aria-hidden="true">
+    <Image src={canopy} widths={[720]} sizes="46rem" format="webp" quality={80} alt="" class="h-full w-full object-cover object-[60%_0%]" loading="lazy" />
+  </div>
+
+  <div class="container-x relative grid gap-16 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-20">
+    <!-- Contact form -->
+    <div class="relative rounded-[4px] bg-leaf-600 px-6 py-10 text-white shadow-[0_40px_80px_-40px_rgb(31_56_23/0.6)] sm:px-10 sm:py-12 lg:px-12 lg:py-14" data-reveal>
+      <SplitText id="contact-title" text="Contact Us" class="text-[clamp(2rem,1.5rem+1.6vw,2.6rem)] leading-none" />
+      <p class="mt-4 max-w-md text-[0.98rem] leading-relaxed text-white/80">
+        Tell us about your trees. Pressing send opens your email with everything filled in, ready for you to send to us
+        for expert advice and a free quote.
+      </p>
+
+      <form
+        class="contact-form mt-9 grid gap-x-6 gap-y-7 sm:grid-cols-2"
+        action={`mailto:${business.email}`}
+        method="post"
+        enctype="text/plain"
+        novalidate
+        data-email={business.email}
+        data-contact-form
+      >
+        <div class="field">
+          <input id="cf-name" name="name" type="text" autocomplete="name" placeholder=" " required maxlength="100" />
+          <label for="cf-name">Name</label>
+          <p class="field-error" data-error-for="name"></p>
+        </div>
+        <div class="field">
+          <input id="cf-email" name="email" type="email" autocomplete="email" placeholder=" " required maxlength="200" />
+          <label for="cf-email">Email</label>
+          <p class="field-error" data-error-for="email"></p>
+        </div>
+        <div class="field">
+          <input id="cf-suburb" name="suburb" type="text" autocomplete="address-level2" placeholder=" " maxlength="100" />
+          <label for="cf-suburb">Suburb <span class="opacity-60">(optional)</span></label>
+        </div>
+        <div class="field field-select">
+          <select id="cf-service" name="service" data-service-select>
+            <option value="">Select a service</option>
+            {services.map((s) => <option value={s.title}>{s.title}</option>)}
+            <option value="Other / not sure">Other / not sure</option>
+          </select>
+          <label for="cf-service">Service</label>
+          <Icon name="streamline:interface-arrows-button-right-arrow-right-keyboard" class="pointer-events-none absolute right-0 bottom-3.5 size-3.5 rotate-90 text-white/70" aria-hidden="true" />
+        </div>
+        <div class="field sm:col-span-2">
+          <textarea id="cf-message" name="message" rows="4" placeholder=" " required maxlength="1500"></textarea>
+          <label for="cf-message">Message</label>
+          <p class="field-error" data-error-for="message"></p>
+        </div>
+
+
+        <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+          <button type="submit" class="btn btn-dark min-w-[11rem]" data-submit>
+            Send Enquiry
+            <Icon name="streamline:mail-send-email-send-email-paper-airplane" class="btn-icon size-4" aria-hidden="true" />
+          </button>
+          <p class="text-[0.82rem] text-white/70">Opens your email app, ready to send.</p>
+        </div>
+
+        <!-- Shown after submit: fallbacks if no email app opened -->
+        <div class="send-panel sm:col-span-2" role="status" aria-live="polite" hidden data-send-panel>
+          <p class="font-display text-[1.02rem] font-semibold">Your email should now be open with your message ready.</p>
+          <p class="mt-1 text-[0.9rem] text-white/80">Just press <strong>Send</strong> in your email. Nothing opened? Send it another way:</p>
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            <a class="send-option" href="#" target="_blank" rel="noopener" data-send-gmail>Open in Gmail</a>
+            <a class="send-option" href="#" target="_blank" rel="noopener" data-send-outlook>Open in Outlook.com</a>
+            <a class="send-option" href="#" data-send-mailto>Open email app again</a>
+            <button type="button" class="send-option" data-send-copy>Copy message</button>
+          </div>
+          <p class="mt-3 text-[0.82rem] text-white/70">
+            Or email us directly at <a href={`mailto:${business.email}`} class="underline underline-offset-2">{business.email}</a>
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Reviews -->
+    <div class="relative" aria-labelledby="reviews-title">
+      <SplitText id="reviews-title" text="Customer Reviews" class="text-[clamp(2rem,1.5rem+1.6vw,2.6rem)] leading-none" />
+      <p class="mt-4 flex flex-wrap items-center gap-2 text-[0.95rem] text-ink-700" data-reveal>
+        <span class="flex text-star" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map(() => <Icon name="streamline:star-1-solid" class="size-4" />)}
+        </span>
+        <span><strong class="font-semibold text-ink-950">{business.rating.value}</strong> from {business.rating.count} Google reviews</span>
+      </p>
+
+      <div class="relative mt-10 min-h-[17rem] sm:min-h-[15rem]" data-reviews data-reveal>
+        {
+          reviews.map((r, i) => (
+            <figure
+              class:list={['review absolute inset-0', i !== 0 && 'invisible opacity-0']}
+              data-review
+              aria-hidden={i !== 0 ? 'true' : undefined}
+            >
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote class="mt-4 max-w-[34rem] text-[1.12rem] leading-relaxed text-ink-800 sm:text-[1.22rem]">
+                <p>{r.text}</p>
+              </blockquote>
+              <figcaption class="mt-7 flex items-center gap-4">
+                <span class="grid size-12 place-items-center rounded-full bg-leaf-100 font-display text-lg font-semibold text-leaf-800">
+                  {r.name.charAt(0)}
+                </span>
+                <span>
+                  <span class="block font-display text-[1.05rem] font-semibold text-ink-950">{r.name}</span>
+                  <span class="mt-0.5 flex items-center gap-2">
+                    <span class="flex text-star" aria-label="5 out of 5 stars">
+                      {[0, 1, 2, 3, 4].map(() => <Icon name="streamline:star-1-solid" class="size-3.5" aria-hidden="true" />)}
+                    </span>
+                    <span class="text-[0.8rem] text-ink-600">Google review</span>
+                  </span>
+                </span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      <div class="mt-8 flex items-center gap-3" data-reveal>
+        <button
+          type="button"
+          class="grid size-11 place-items-center rounded-[3px] bg-leaf-200 text-leaf-900 transition-colors duration-300 hover:bg-leaf-300"
+          aria-label="Previous review"
+          data-review-prev
+        >
+          <Icon name="streamline:interface-arrows-button-left-arrow-keyboard-left" class="size-4" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          class="grid size-11 place-items-center rounded-[3px] bg-leaf-600 text-white transition-colors duration-300 hover:bg-leaf-800"
+          aria-label="Next review"
+          data-review-next
+        >
+          <Icon name="streamline:interface-arrows-button-right-arrow-right-keyboard" class="size-4" aria-hidden="true" />
+        </button>
+        <span class="ml-3 font-display text-sm font-semibold tracking-wider text-ink-600" aria-live="polite">
+          <span data-review-index>01</span> / {String(reviews.length).padStart(2, '0')}
+        </span>
+        <span class="ml-2 h-px flex-1 max-w-28 bg-ink-950/10">
+          <span class="block h-px w-0 bg-leaf-600" data-review-progress></span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Only the leafy crown shows: fade out the house below and the left edge */
+  .canopy {
+    opacity: 0.16;
+    filter: saturate(0.7);
+    mix-blend-mode: multiply;
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 30%, transparent 62%),
+      linear-gradient(to left, #000 35%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 30%, transparent 62%),
+      linear-gradient(to left, #000 35%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .quote-mark {
+    font-family: var(--font-display);
+    font-size: 5.5rem;
+    line-height: 0.6;
+    height: 2.4rem;
+    display: block;
+    color: var(--color-leaf-500);
+  }
+
+  .field {
+    position: relative;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    display: block;
+    width: 100%;
+    padding: 1.35rem 0 0.6rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: 0;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.4;
+    outline: none;
+    transition: border-color 0.3s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 7rem;
+  }
+  .field select {
+    cursor: pointer;
+    padding-right: 1.5rem;
+  }
+  .field select option {
+    color: var(--color-ink-950);
+  }
+  .field label {
+    position: absolute;
+    left: 0;
+    top: 1.35rem;
+    font-size: 1rem;
+    color: rgb(255 255 255 / 0.75);
+    pointer-events: none;
+    transform-origin: left top;
+    transition:
+      transform 0.35s var(--ease-out-expo),
+      color 0.3s ease;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-bottom-color: #fff;
+    box-shadow: 0 1px 0 0 #fff;
+  }
+  .field input:focus-visible,
+  .field textarea:focus-visible,
+  .field select:focus-visible {
+    outline: none;
+  }
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label,
+  .field textarea:focus + label,
+  .field textarea:not(:placeholder-shown) + label,
+  .field-select label {
+    transform: translateY(-1.3rem) scale(0.78);
+    color: #fff;
+  }
+  .field.has-error input,
+  .field.has-error textarea {
+    border-bottom-color: #ffd8a8;
+  }
+  .field-error {
+    min-height: 0;
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: #ffe2bd;
+  }
+  .field-error:empty {
+    display: none;
+  }
+  .send-panel {
+    border-radius: 3px;
+    padding: 1.1rem 1.2rem 1.2rem;
+    background: rgb(10 12 9 / 0.28);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    line-height: 1.5;
+  }
+  .send-option {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 0.95rem;
+    border-radius: 3px;
+    background: #fff;
+    color: var(--color-ink-950);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+  .send-option:hover {
+    background: var(--color-leaf-100);
+  }
+  input:-webkit-autofill,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    transition: background-color 9999s ease-out 0s;
+  }
+</style>

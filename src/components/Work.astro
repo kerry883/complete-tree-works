@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import SplitText from './SplitText.astro';
+import BeforeAfter from './BeforeAfter.astro';
+import backyardBefore from '../assets/images/backyard-clearing-before.webp';
+import backyardAfter from '../assets/images/backyard-clearing-after.webp';
+import yuccaBefore from '../assets/images/yucca-and-tree-removal-before.webp';
+import yuccaAfter from '../assets/images/yucca-and-tree-removal-after.webp';
+import streetWork from '../assets/images/street-tree-work-in-progress.webp';
+import craneRoadside from '../assets/images/crane-roadside-tree-removal.webp';
+
+const comparisons = [
+  {
+    title: 'Overgrown backyard, cleared',
+    tag: 'Land clearing',
+    before: backyardBefore,
+    after: backyardAfter,
+    beforeAlt: 'Backyard overgrown with long grass, shrubs and dumped rubbish behind a brick house',
+    afterAlt: 'The same backyard cleared to a tidy, open lawn area',
+    aspect: '3/2',
+  },
+  {
+    title: 'Tree & yucca removal',
+    tag: 'Tree removal',
+    before: yuccaBefore,
+    after: yuccaAfter,
+    beforeAlt: 'Front yard with a dead tree and large yuccas beside a brick house',
+    afterAlt: 'The same front yard after the tree and yuccas were removed',
+    aspect: '3/2',
+  },
+];
+---
+
+<section id="work" class="relative bg-paper py-24 sm:py-28 lg:py-32" aria-labelledby="work-title">
+  <div class="container-x">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-xl">
+        <p class="eyebrow" data-reveal>Our Work</p>
+        <SplitText id="work-title" text="See the difference we make" class="mt-4 text-[length:var(--text-h2)] leading-[1.04]" />
+      </div>
+      <p class="max-w-sm text-[1rem] leading-relaxed text-ink-700" data-reveal>
+        Real jobs from our crew. Drag the handle on each photo to compare the property before and after we finished.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-8">
+      {
+        comparisons.map((c) => (
+          <figure data-reveal>
+            <BeforeAfter
+              before={c.before}
+              after={c.after}
+              beforeAlt={c.beforeAlt}
+              afterAlt={c.afterAlt}
+              label={c.title}
+              aspect={c.aspect}
+            />
+            <figcaption class="mt-4 flex items-center justify-between gap-4">
+              <span class="font-display text-[1.15rem] font-semibold">{c.title}</span>
+              <span class="rounded-full border border-ink-950/15 px-3 py-1 text-[0.78rem] font-medium text-ink-700">
+                {c.tag}
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <!-- On the job -->
+    <div class="mt-16 grid gap-5 sm:grid-cols-[1.15fr_1fr] lg:mt-20 lg:gap-8">
+      <figure class="group relative overflow-hidden rounded-[4px]" data-reveal-img>
+        <Image
+          src={streetWork}
+          widths={[480, 720, 921]}
+          sizes="(min-width: 640px) 55vw, 92vw"
+          format="webp" quality={82}
+          alt="Climber working high in a tall street tree with the crew's trucks and a ute parked below"
+          class="aspect-[16/10] h-full w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105"
+        />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/80 to-transparent px-5 pt-12 pb-4 text-[0.9rem] font-medium text-white">
+          Roadside tree work, set up safely with signage and support vehicles
+        </figcaption>
+      </figure>
+      <figure class="group relative overflow-hidden rounded-[4px]" data-reveal-img>
+        <Image
+          src={craneRoadside}
+          widths={[480, 720, 921]}
+          sizes="(min-width: 640px) 45vw, 92vw"
+          format="webp" quality={82}
+          alt="Crane truck with its boom extended over trees on a suburban street"
+          class="aspect-[16/10] h-full w-full object-cover object-[30%_50%] transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105"
+        />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/80 to-transparent px-5 pt-12 pb-4 text-[0.9rem] font-medium text-white">
+          Crane-assisted removals for large or hard-to-reach trees
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

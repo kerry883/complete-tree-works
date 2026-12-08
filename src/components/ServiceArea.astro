@@ -1,0 +1,137 @@
+---
+import { Icon } from 'astro-icon/components';
+import SplitText from './SplitText.astro';
+import { business, hours } from '../data/site';
+
+const mapSrc = `https://maps.google.com/maps?q=${business.geo.lat}%2C${business.geo.lng}&z=11&output=embed`;
+// Compact grouping for display; the JSON keeps per-day times for "open now"
+const groups = [
+  { label: 'Monday – Friday', days: [1, 2, 3, 4, 5], time: hours[1].label },
+  { label: 'Saturday', days: [6], time: hours[6].label },
+  { label: 'Sunday', days: [0], time: 'Closed', closed: true },
+];
+const hoursJson = JSON.stringify(hours.map((h) => ({ open: h.open ?? null, close: h.close ?? null })));
+---
+
+<section id="service-area" class="relative overflow-hidden bg-ink-950 py-24 text-white sm:py-28 lg:py-32" aria-labelledby="area-title">
+  <div class="pointer-events-none absolute -right-40 -bottom-40 size-[36rem] rounded-full bg-leaf-800/30 blur-3xl" aria-hidden="true"></div>
+
+  <div class="container-x relative grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+    <div>
+      <p class="eyebrow !text-leaf-400" data-reveal>Service Area</p>
+      <SplitText id="area-title" text="Local to you, across Sydney & the Central Coast" class="mt-4 text-[length:var(--text-h2)] leading-[1.05]" />
+      <p class="mt-6 max-w-md text-[1rem] leading-relaxed text-white/70" data-reveal>
+        Based in Wilberforce in the Hawkesbury, our crew travels throughout the Sydney Metropolitan Region and the
+        Central Coast.
+      </p>
+
+      <ul class="mt-7 flex flex-wrap gap-2.5" data-reveal>
+        {
+          ['Sydney Metropolitan Region', 'Central Coast', 'Hawkesbury'].map((r) => (
+            <li class="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[0.85rem] text-white/85">{r}</li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-10 border-t border-white/10 pt-9" data-reveal>
+        <div class="grid gap-6 sm:grid-cols-[auto_1fr] sm:gap-x-10">
+          <div class="flex gap-3.5">
+            <Icon name="streamline:location-pin-3" class="mt-0.5 size-5 shrink-0 text-leaf-400" aria-hidden="true" />
+            <address class="text-[0.95rem] leading-relaxed text-white/80 not-italic">
+              <span class="block text-[0.72rem] font-semibold tracking-[0.14em] text-white/45 uppercase">Postal address</span>
+              {business.address.street}<br />
+              {business.address.locality} {business.address.region} {business.address.postcode}
+            </address>
+          </div>
+          <div class="flex min-w-0 gap-3.5">
+            <Icon name="streamline:mail-send-envelope-envelope-email-message-unopened-sealed-close" class="mt-0.5 size-5 shrink-0 text-leaf-400" aria-hidden="true" />
+            <p class="min-w-0 text-[0.95rem] leading-relaxed">
+              <span class="block text-[0.72rem] font-semibold tracking-[0.14em] text-white/45 uppercase">Email</span>
+              <a href={`mailto:${business.email}`} class="break-words text-white/85 underline decoration-white/25 underline-offset-4 transition-colors hover:text-leaf-300 hover:decoration-leaf-300">
+                {business.email}
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex gap-3.5">
+          <Icon name="streamline:interface-time-clock-circle-clock-loading-measure-time-circle" class="mt-0.5 size-5 shrink-0 text-leaf-400" aria-hidden="true" />
+          <div class="flex-1">
+            <p class="flex flex-wrap items-center gap-2.5 text-[0.72rem] font-semibold tracking-[0.14em] text-white/45 uppercase">
+              Opening hours
+              <span class="hidden rounded-full px-2.5 py-0.5 text-[0.66rem] tracking-[0.08em] whitespace-nowrap" data-open-badge></span>
+            </p>
+            <table class="mt-2 w-full max-w-md text-[0.93rem]" data-hours={hoursJson}>
+              <tbody>
+                {
+                  groups.map((g) => (
+                    <tr class="border-b border-white/[0.07] last:border-0" data-days={g.days.join(',')}>
+                      <th scope="row" class="py-2 pr-4 text-left font-normal text-white/70">{g.label}</th>
+                      <td class:list={['py-2 text-right tabular-nums', g.closed ? 'text-white/45' : 'text-white/85']}>{g.time}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col" data-reveal>
+      <div class="map-frame relative flex-1 overflow-hidden rounded-[4px] bg-ink-800 ring-1 ring-white/10">
+        <iframe
+          src={mapSrc}
+          title="Map showing Complete Tree Works in Wilberforce, NSW"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="absolute inset-0 h-full w-full border-0"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a
+        href={business.mapsUrl}
+        target="_blank"
+        rel="noopener"
+        class="mt-4 inline-flex items-center gap-2 self-start text-[0.9rem] font-medium text-white/75 transition-colors hover:text-leaf-300"
+      >
+        Open in Google Maps
+        <Icon name="streamline:interface-arrows-corner-up-right-keyboard-top-arrow-right-up" class="size-3.5" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .map-frame {
+    min-height: 22rem;
+  }
+  @media (min-width: 1024px) {
+    .map-frame {
+      min-height: 30rem;
+    }
+  }
+  .map-frame iframe {
+    filter: grayscale(0.35) contrast(1.05);
+    transition: filter 0.6s ease;
+  }
+  .map-frame:hover iframe {
+    filter: none;
+  }
+  tr.is-today th,
+  tr.is-today td {
+    color: #fff;
+    font-weight: 600;
+  }
+  tr.is-today th::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-leaf-400);
+    vertical-align: middle;
+    transform: translateY(-1px);
+  }
+</style>
