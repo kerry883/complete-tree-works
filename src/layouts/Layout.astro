@@ -15,43 +15,65 @@ const og = await getImage({ src: heroImage, width: 1200, height: 630, fit: 'cove
 const ogUrl = new URL(og.src, Astro.site);
 
 const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const origin = canonical.origin;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${canonical.origin}/#business`,
-  name: business.name,
-  description,
-  url: canonical.href,
-  image: ogUrl.href,
-  email: business.email,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: business.address.street,
-    addressLocality: business.address.locality,
-    addressRegion: business.address.region,
-    postalCode: business.address.postcode,
-    addressCountry: business.address.country,
-  },
-  geo: { '@type': 'GeoCoordinates', latitude: business.geo.lat, longitude: business.geo.lng },
-  areaServed: ['Sydney Metropolitan Region', 'Central Coast NSW'],
-  hasMap: business.mapsUrl,
-  openingHoursSpecification: hours
-    .filter((h) => h.open)
-    .map((h) => ({
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: days[hours.indexOf(h)],
-      opens: h.open,
-      closes: h.close,
-    })),
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: business.rating.value,
-    reviewCount: business.rating.count,
-  },
-  makesOffer: services.map((s) => ({
-    '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: s.title },
-  })),
+  '@graph': [
+    {
+      // Tells Google the site's name (shown above the result) and the
+      // name variations people search for.
+      '@type': 'WebSite',
+      '@id': `${origin}/#website`,
+      url: `${origin}/`,
+      name: business.name,
+      alternateName: business.alternateNames,
+      inLanguage: 'en-AU',
+      publisher: { '@id': `${origin}/#business` },
+    },
+    {
+      '@type': 'LocalBusiness',
+      '@id': `${origin}/#business`,
+      name: business.name,
+      alternateName: business.alternateNames,
+      description,
+      url: `${origin}/`,
+      logo: `${origin}/apple-touch-icon.png`,
+      image: ogUrl.href,
+      email: business.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: business.address.street,
+        addressLocality: business.address.locality,
+        addressRegion: business.address.region,
+        postalCode: business.address.postcode,
+        addressCountry: business.address.country,
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: business.geo.lat, longitude: business.geo.lng },
+      areaServed: [
+        { '@type': 'AdministrativeArea', name: 'Sydney Metropolitan Region, NSW' },
+        { '@type': 'AdministrativeArea', name: 'Central Coast, NSW' },
+        { '@type': 'AdministrativeArea', name: 'Hawkesbury, NSW' },
+      ],
+      hasMap: business.mapsUrl,
+      sameAs: [business.mapsUrl],
+      openingHoursSpecification: hours
+        .filter((h) => h.open)
+        .map((h) => ({
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: days[hours.indexOf(h)],
+          opens: h.open,
+          closes: h.close,
+        })),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Tree services',
+        itemListElement: services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.title, description: s.description },
+        })),
+      },
+    },
+  ],
 };
 ---
 
@@ -63,6 +85,9 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    {business.googleSiteVerification && <meta name="google-site-verification" content={business.googleSiteVerification} />}
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta name="theme-color" content="#0a0c09" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

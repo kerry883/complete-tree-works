@@ -6,6 +6,16 @@ import landClearing from '../assets/images/land-clearing-excavator-trucks.webp';
 export const business = {
   name: 'Complete Tree Works',
   legalName: 'Complete Tree Works',
+  /** Name variations people search for — used in structured data for Google */
+  alternateNames: [
+    'Complete Tree Works NSW',
+    'Complete Tree Work',
+    'Complete Tree Work NSW',
+    'Complete Tree Works Wilberforce',
+    'Complete Tree Works Sydney',
+  ],
+  /** Paste the code from Google Search Console's "HTML tag" method here */
+  googleSiteVerification: '',
   email: 'Completetreeworks@mail.com',
   serviceArea: 'Sydney Metropolitan Region and Central Coast',
   address: {

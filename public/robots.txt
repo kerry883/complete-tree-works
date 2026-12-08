@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://complete-tree-works.vercel.app/sitemap.xml
